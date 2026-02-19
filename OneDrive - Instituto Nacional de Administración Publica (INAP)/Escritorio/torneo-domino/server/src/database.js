@@ -14,6 +14,7 @@ export function getDb() {
     db.pragma('journal_mode = WAL')
     db.pragma('foreign_keys = ON')
     initSchema()
+    runMigrations()
   }
   return db
 }
@@ -24,6 +25,7 @@ function initSchema() {
       id TEXT PRIMARY KEY,
       nombre TEXT NOT NULL,
       fecha TEXT NOT NULL,
+      sede TEXT DEFAULT '',
       rondas_totales INTEGER DEFAULT 7,
       ronda_actual INTEGER DEFAULT 1,
       estado TEXT DEFAULT 'activo',
@@ -39,6 +41,16 @@ function initSchema() {
       activo INTEGER DEFAULT 1,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (torneo_id) REFERENCES torneos(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS rondas (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      torneo_id TEXT NOT NULL,
+      numero INTEGER NOT NULL,
+      completada INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (torneo_id) REFERENCES torneos(id) ON DELETE CASCADE,
+      UNIQUE(torneo_id, numero)
     );
 
     CREATE TABLE IF NOT EXISTS partidas (
@@ -59,5 +71,13 @@ function initSchema() {
     CREATE INDEX IF NOT EXISTS idx_jugadores_torneo ON jugadores(torneo_id);
     CREATE INDEX IF NOT EXISTS idx_partidas_torneo ON partidas(torneo_id);
     CREATE INDEX IF NOT EXISTS idx_partidas_ronda ON partidas(torneo_id, ronda);
+    CREATE INDEX IF NOT EXISTS idx_rondas_torneo ON rondas(torneo_id);
   `)
+}
+
+function runMigrations() {
+  const cols = db.prepare('PRAGMA table_info(torneos)').all().map(c => c.name)
+  if (!cols.includes('sede')) {
+    db.exec("ALTER TABLE torneos ADD COLUMN sede TEXT DEFAULT ''")
+  }
 }

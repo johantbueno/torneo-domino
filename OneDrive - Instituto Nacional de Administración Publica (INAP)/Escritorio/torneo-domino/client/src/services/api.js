@@ -49,6 +49,14 @@ export const estadisticasApi = {
   getResumen: torneoId => api.get('/estadisticas/resumen', { params: { torneoId } }),
 }
 
+// ── Rondas ────────────────────────────────────────────────
+export const rondasApi = {
+  getAll: torneoId => api.get('/rondas', { params: { torneoId } }),
+  swiss: torneoId => api.post('/rondas/swiss', { torneoId }),
+  completar: torneoId => api.post('/rondas/completar', { torneoId }),
+  reset: (torneoId, ronda) => api.post('/rondas/reset', { torneoId, ronda }),
+}
+
 export const exportApi = {
   exportar: torneoId => api.get(`/export/${torneoId}`)
 }

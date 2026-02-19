@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import useTorneoStore from '../stores/torneoStore.js'
 import { estadisticasApi, exportApi } from '../services/api.js'
+import axios from 'axios'
 
 function StatCard({ icon, label, value, color = 'blue' }) {
   const colors = {
@@ -25,9 +26,12 @@ export default function Dashboard() {
   const [resumen, setResumen] = useState(null)
   const [lider, setLider] = useState(null)
   const [exporting, setExporting] = useState(false)
+  const [appUrl, setAppUrl] = useState('')
+  const [showQr, setShowQr] = useState(false)
 
   useEffect(() => {
     fetchTorneo()
+    axios.get('/api/qr-info').then(r => setAppUrl(r.data?.url || '')).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -104,6 +108,37 @@ export default function Dashboard() {
         <StatCard icon="🔄" label="Rondas Jugadas" value={resumen?.rondas_jugadas} color="yellow" />
         <StatCard icon="🏓" label="Mesas Activas" value={resumen?.mesas_activas} color="purple" />
       </div>
+
+      {/* QR Code */}
+      {appUrl && (
+        <div className="card p-4">
+          <button
+            onClick={() => setShowQr(v => !v)}
+            className="w-full flex items-center justify-between"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-xl">📱</span>
+              <div className="text-left">
+                <p className="font-semibold text-gray-800 text-sm">Acceso móvil</p>
+                <p className="text-xs text-gray-500">{appUrl}</p>
+              </div>
+            </div>
+            <span className="text-gray-400">{showQr ? '▲' : '▼'}</span>
+          </button>
+          {showQr && (
+            <div className="mt-3 flex flex-col items-center gap-2">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?data=${encodeURIComponent(appUrl)}&size=160x160&bgcolor=ffffff&color=1d4ed8`}
+                alt="QR de acceso"
+                className="rounded-xl border-4 border-blue-100"
+                width={160}
+                height={160}
+              />
+              <p className="text-xs text-gray-500 text-center">Escanea para abrir la app en tu celular</p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Líder */}
       {lider && (
