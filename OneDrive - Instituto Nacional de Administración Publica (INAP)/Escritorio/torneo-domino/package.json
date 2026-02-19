@@ -1,0 +1,18 @@
+{
+  "name": "torneo-domino",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PWA para gestión de torneos de dominó",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev:server": "node --watch server/src/index.js",
+    "build": "cd client && npm install && npm run build",
+    "install:all": "npm install && cd client && npm install"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "uuid": "^9.0.1"
+  }
+}
