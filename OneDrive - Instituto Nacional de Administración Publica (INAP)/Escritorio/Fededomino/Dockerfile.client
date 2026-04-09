@@ -1,0 +1,30 @@
+# Build stage
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package files for root and packages
+COPY package.json package-lock.json ./
+COPY packages/shared ./packages/shared
+COPY packages/client ./packages/client
+
+# Install dependencies
+RUN npm ci
+
+# Build client
+RUN npm run -w @domino/client build
+
+# Production stage
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install simple HTTP server
+RUN npm install -g serve
+
+# Copy built client from builder
+COPY --from=builder /app/packages/client/dist ./dist
+
+EXPOSE 5173
+
+CMD ["serve", "-s", "dist", "-l", "5173"]

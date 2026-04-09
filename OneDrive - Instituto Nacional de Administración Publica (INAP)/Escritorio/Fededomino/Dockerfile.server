@@ -1,0 +1,22 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copiar manifiestos
+COPY package.json ./
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/server/package.json ./packages/server/
+
+# Instalar dependencias
+RUN npm install --workspaces --include-workspace-root
+
+# Copiar código fuente
+COPY packages/shared ./packages/shared
+COPY packages/server ./packages/server
+
+# Compilar TypeScript
+RUN cd packages/server && npm run build
+
+EXPOSE 4000
+
+CMD ["node", "packages/server/dist/server.js"]

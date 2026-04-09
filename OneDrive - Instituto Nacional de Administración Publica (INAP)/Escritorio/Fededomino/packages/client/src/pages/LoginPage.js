@@ -1,0 +1,26 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuthStore } from '../stores/authStore';
+export const LoginPage = () => {
+    const navigate = useNavigate();
+    const { signInWithGoogle } = useAuthStore();
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+    const handleGoogleAuth = async () => {
+        setError('');
+        setLoading(true);
+        try {
+            await signInWithGoogle();
+            navigate('/lobby');
+        }
+        catch (err) {
+            setError(err instanceof Error ? err.message : 'Error al iniciar sesión con Google');
+        }
+        finally {
+            setLoading(false);
+        }
+    };
+    return (_jsxs("div", { className: "min-h-screen bg-gradient-to-br from-red-900 via-gray-900 to-black flex items-center justify-center p-4 relative overflow-hidden", children: [_jsx("div", { className: "absolute inset-0 opacity-5", children: _jsx("div", { className: "text-9xl font-bold text-white transform -rotate-45", children: "\uD83C\uDC04 \uD83C\uDC04 \uD83C\uDC04" }) }), _jsxs("div", { className: "relative z-10 w-full max-w-sm", children: [_jsxs("div", { className: "text-center mb-12", children: [_jsx("h1", { className: "text-5xl md:text-6xl font-bold text-red-500 mb-2", children: "FEDEDOMINO" }), _jsx("p", { className: "text-lg md:text-xl text-gray-400", children: "Juega Domin\u00F3 Online" }), _jsx("p", { className: "text-sm text-gray-500 mt-2", children: "Gratis \u2022 Multijugador \u2022 En Vivo" })] }), _jsxs("div", { className: "bg-gray-800 rounded-2xl shadow-2xl p-8 border border-gray-700", children: [_jsx("h2", { className: "text-2xl font-bold text-center text-white mb-2", children: "Ingresa R\u00E1pido" }), _jsx("p", { className: "text-center text-gray-400 text-sm mb-8", children: "Elige tu forma preferida" }), error && (_jsx("div", { className: "mb-6 p-4 bg-red-900 border border-red-700 rounded-lg text-red-200 text-sm", children: error })), _jsxs("div", { className: "space-y-3", children: [_jsxs("button", { onClick: handleGoogleAuth, disabled: loading, className: "w-full bg-white hover:bg-gray-100 disabled:bg-gray-300 text-gray-900 font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-3 transition duration-200 text-lg", children: [_jsx("svg", { className: "w-6 h-6", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", children: _jsx("circle", { cx: "12", cy: "12", r: "1" }) }), _jsx("span", { children: loading ? 'Cargando...' : 'Continuar con Google' })] }), _jsxs("button", { disabled: true, className: "w-full bg-blue-700 hover:bg-blue-800 disabled:opacity-50 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-3 transition duration-200 text-lg", title: "Pr\u00F3ximamente", children: [_jsx("svg", { className: "w-6 h-6", viewBox: "0 0 24 24", fill: "currentColor", children: _jsx("path", { d: "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" }) }), _jsx("span", { children: "Facebook (Pr\u00F3ximos)" })] }), _jsxs("button", { disabled: true, className: "w-full bg-gray-900 hover:bg-black disabled:opacity-50 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-3 transition duration-200 text-lg border border-gray-700", title: "Pr\u00F3ximamente", children: [_jsx("svg", { className: "w-6 h-6", viewBox: "0 0 24 24", fill: "currentColor", children: _jsx("path", { d: "M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.61-2.53 3.44l-.05-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" }) }), _jsx("span", { children: "Apple (Pr\u00F3ximos)" })] })] }), _jsx("div", { className: "mt-8 p-4 bg-gray-700 rounded-lg text-center", children: _jsx("p", { className: "text-gray-300 text-sm", children: "\u2705 Acceso instant\u00E1neo \u2022 Sin contrase\u00F1a \u2022 100% seguro" }) }), _jsxs("p", { className: "text-center text-gray-500 text-xs mt-6", children: ["Al continuar, aceptas nuestros", ' ', _jsx("a", { href: "#", className: "text-red-500 hover:underline", children: "T\u00E9rminos de Servicio" }), ' ', "y", ' ', _jsx("a", { href: "#", className: "text-red-500 hover:underline", children: "Privacidad" })] })] }), _jsxs("div", { className: "mt-8 grid grid-cols-3 gap-3 text-center text-xs", children: [_jsxs("div", { className: "text-gray-400", children: [_jsx("div", { className: "text-2xl mb-1", children: "\uD83C\uDFAE" }), _jsx("div", { children: "Multijugador" })] }), _jsxs("div", { className: "text-gray-400", children: [_jsx("div", { className: "text-2xl mb-1", children: "\u26A1" }), _jsx("div", { children: "En Vivo" })] }), _jsxs("div", { className: "text-gray-400", children: [_jsx("div", { className: "text-2xl mb-1", children: "\uD83C\uDFC6" }), _jsx("div", { children: "Torneos" })] })] })] })] }));
+};
+export default LoginPage;
