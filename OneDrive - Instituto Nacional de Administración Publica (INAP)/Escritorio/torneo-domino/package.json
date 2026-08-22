@@ -4,15 +4,30 @@
   "type": "module",
   "description": "PWA para gestión de torneos de dominó",
   "scripts": {
-    "start": "node server/src/index.js",
-    "dev:server": "node --watch server/src/index.js",
-    "build": "cd client && npm install && npm run build",
-    "install:all": "npm install && cd client && npm install"
+    "start": "node dist/index.js",
+    "dev": "tsx watch server/src/index.ts",
+    "build": "tsc",
+    "build:client": "cd client && npm install && npm run build",
+    "install:all": "npm install && cd client && npm install",
+    "test:queue": "node dist/tests/queueManager.test.js",
+    "test:ollama": "curl http://localhost:11434/api/generate -d '{\"model\":\"mistral\",\"prompt\":\"test\",\"stream\":false}'"
   },
   "dependencies": {
+    "axios": "^1.6.5",
     "better-sqlite3": "^9.4.3",
     "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
     "express": "^4.18.2",
-    "uuid": "^9.0.1"
+    "pg": "^8.11.3",
+    "uuid": "^9.0.1",
+    "ws": "^8.15.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.6",
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
   }
 }
